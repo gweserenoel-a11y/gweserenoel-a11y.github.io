@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>gweserenoel – Find what you need</title>
+<meta name="description" content="A hand-picked directory of useful websites and free online tools: learning, jobs, AI, design and more.">
+<meta property="og:title" content="gweserenoel – Find what you need">
+<meta property="og:description" content="A hand-picked directory of useful websites and free online tools.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F3F6FA; --ink:#0F1E3A; --muted:#55627F; --line:#D5DCE8; --hover:#E6ECF6;
+  --accent:#1F4FE0; --on-accent:#fff; --tile-s:82%; --tile-l:90%;
+  --display:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;
+  --body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0E1626; --ink:#E8EDF7; --muted:#93A0BD; --line:#26324A; --hover:#17233B;
+    --accent:#86A3FF; --on-accent:#0E1626; --tile-s:35%; --tile-l:24%;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0E1626; --ink:#E8EDF7; --muted:#93A0BD; --line:#26324A; --hover:#17233B;
+  --accent:#86A3FF; --on-accent:#0E1626; --tile-s:35%; --tile-l:24%;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.55 var(--body);-webkit-text-size-adjust:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 clamp(1.1rem,4vw,2rem)}
+
+header .wrap{display:flex;align-items:center;justify-content:space-between;padding-top:1.25rem;padding-bottom:1.25rem}
+.brand{font:800 1.25rem var(--display);text-decoration:none;letter-spacing:-.02em}
+nav{display:flex;gap:1.25rem;align-items:center;font-weight:500}
+nav a{text-decoration:none;color:var(--muted)}
+nav a:hover{color:var(--ink)}
+#theme{background:none;border:1px solid var(--line);color:var(--ink);border-radius:999px;width:2.25rem;height:2.25rem;font-size:1rem;cursor:pointer}
+
+.hero{padding:clamp(2.5rem,8vw,5.5rem) 0 1.5rem}
+h1{font:800 clamp(3rem,11vw,7.5rem)/.92 var(--display);letter-spacing:-.045em;margin:0 0 1.25rem}
+.lede{max-width:34rem;color:var(--muted);font-size:1.2rem;margin:0 0 2rem}
+.search{display:block;border-bottom:3px solid var(--ink);padding-bottom:.4rem}
+.search input{width:100%;border:0;background:none;color:var(--ink);font:500 clamp(1.4rem,4vw,2.2rem) var(--display);padding:.4rem 0;outline:none}
+.search input::placeholder{color:var(--muted);opacity:.7}
+.search:focus-within{border-color:var(--accent)}
+
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.5rem 0 .5rem;padding:0;list-style:none}
+.chips button{font:500 .95rem var(--body);color:var(--ink);background:none;border:1px solid var(--line);border-radius:999px;padding:.4rem .95rem;cursor:pointer}
+.chips button:hover{background:var(--hover)}
+.chips button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.count{color:var(--muted);font-size:.95rem;margin:.75rem 0 0}
+
+main{padding-bottom:3rem}
+.group{margin-top:2.5rem}
+.group h2{font:800 1.5rem var(--display);letter-spacing:-.02em;margin:0 0 .25rem;display:flex;align-items:baseline;gap:.6rem;padding-bottom:.6rem;border-bottom:1px solid var(--line)}
+.group h2 small{font:500 .95rem var(--body);color:var(--muted);letter-spacing:0}
+.list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr}
+@media (min-width:820px){.list{grid-template-columns:1fr 1fr;column-gap:2rem}}
+.list a{display:grid;grid-template-columns:2.75rem 1fr;gap:.9rem;align-items:center;padding:.85rem .6rem;margin:0 -.6rem;border-bottom:1px solid var(--line);text-decoration:none;border-radius:10px}
+.list a:hover{background:var(--hover)}
+.tile{width:2.75rem;height:2.75rem;border-radius:12px;display:grid;place-items:center;font-size:1.4rem;background:hsl(var(--h) var(--tile-s) var(--tile-l))}
+.name{font-weight:600;display:block;line-height:1.25}
+.desc{color:var(--muted);font-size:.95rem;display:block;line-height:1.4}
+.host{font-size:.8rem;color:var(--accent);font-weight:500}
+.empty{margin:3rem 0;font-size:1.15rem}
+.empty a{color:var(--accent)}
+
+.submit{margin-top:3.5rem;padding:2rem;border:2px solid var(--ink);border-radius:18px;display:flex;flex-wrap:wrap;gap:1.25rem;align-items:center;justify-content:space-between}
+.submit h2{font:800 1.6rem var(--display);letter-spacing:-.02em;margin:0 0 .25rem}
+.submit p{margin:0;color:var(--muted);max-width:30rem}
+.btn{background:var(--accent);color:var(--on-accent);font-weight:600;text-decoration:none;padding:.8rem 1.4rem;border-radius:999px}
+.btn:hover{filter:brightness(1.08)}
+
+footer{border-top:1px solid var(--line);padding:2rem 0 2.5rem;color:var(--muted);font-size:.95rem}
+footer .wrap{display:flex;flex-wrap:wrap;gap:1.5rem;justify-content:space-between}
+footer strong{color:var(--ink);font-family:var(--display);font-size:1.1rem}
+.contact{display:flex;flex-wrap:wrap;gap:.4rem 1.25rem;align-items:flex-start}
+.contact a{text-decoration:none;color:var(--ink);font-weight:500}
+.contact a:hover{text-decoration:underline}
+.fine{width:100%;font-size:.85rem}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="#top">gweserenoel</a>
+    <nav aria-label="Main">
+      <a href="#submit">Submit a site</a>
+      <a href="#contact">Contact</a>
+      <button id="theme" type="button" aria-label="Switch light or dark mode">◐</button>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap" id="top">
+  <section class="hero">
+    <h1>Find what you need.</h1>
+    <p class="lede">Useful websites and free tools for learning, work, jobs, design and AI, all in one place.</p>
+    <label class="search">
+      <span class="sr" style="position:absolute;left:-9999px">Search websites</span>
+      <input id="q" type="search" placeholder="Search, e.g. jobs, photos, courses" autocomplete="off">
+    </label>
+    <ul class="chips" id="chips"></ul>
+    <p class="count" id="count" aria-live="polite"></p>
+  </section>
+
+  <main id="results"></main>
+
+  <section class="submit" id="submit">
+    <div>
+      <h2>Know a site that belongs here?</h2>
+      <p>Send it over. Every submission is reviewed before it&rsquo;s added.</p>
+    </div>
+    <a class="btn" href="mailto:gweserenoel@gmail.com?subject=Website submission for gweserenoel">Submit a website</a>
+  </section>
+</div>
+
+<footer id="contact">
+  <div class="wrap">
+    <div><strong>gweserenoel</strong><br>Find what you need.</div>
+    <div class="contact">
+      <a href="mailto:gweserenoel@gmail.com">gweserenoel@gmail.com</a>
+      <a href="https://www.facebook.com/gwesere.noel" target="_blank" rel="noopener">Facebook: Noel Gwesere</a>
+      <a href="https://wa.me/265882198066" target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+    <p class="fine">&copy; 2026 gweserenoel. External websites are run independently by their owners. Check each site&rsquo;s terms and availability.</p>
+  </div>
+</footer>
+
+<script>
+var CATS=[
+ {id:"search",label:"Search and reference",h:220},
+ {id:"learn",label:"Learning",h:150},
+ {id:"tools",label:"Free tools",h:30},
+ {id:"ai",label:"AI assistants",h:270},
+ {id:"jobs",label:"Jobs",h:340},
+ {id:"community",label:"Community",h:190},
+ {id:"media",label:"Video and images",h:50},
+ {id:"shop",label:"Shopping",h:10}
+];
+var SITES=[
+ ["search","🔎","Google","Search the web, find information, images and more.","https://www.google.com/"],
+ ["search","📚","Wikipedia","Free online encyclopedia with articles on many subjects.","https://www.wikipedia.org/"],
+ ["search","🗺️","Google Maps","Find places, directions and locations.","https://maps.google.com/"],
+ ["search","🔬","Google Scholar","Search scholarly literature and research.","https://scholar.google.com/"],
+ ["learn","🎓","Khan Academy","Free learning resources across many school subjects.","https://www.khanacademy.org/"],
+ ["learn","🧑‍🎓","Coursera","Online courses, including options to learn without paying.","https://www.coursera.org/"],
+ ["learn","🏫","edX","Online courses and learning programs.","https://www.edx.org/"],
+ ["learn","🏛️","MIT OpenCourseWare","Free course materials from MIT.","https://ocw.mit.edu/"],
+ ["learn","📝","Quizlet","Study with flashcards and learning activities.","https://quizlet.com/"],
+ ["tools","🎨","Canva","Online design platform with free options and templates.","https://www.canva.com/"],
+ ["tools","📄","Google Docs","Create and edit documents online.","https://docs.google.com/"],
+ ["tools","☁️","Google Drive","Store and access files online with a free tier.","https://drive.google.com/"],
+ ["tools","🖼️","Photopea","Browser-based photo and graphics editor.","https://www.photopea.com/"],
+ ["tools","✂️","remove.bg","Remove image backgrounds, with a free option.","https://www.remove.bg/"],
+ ["tools","📶","Speedtest","Test your internet connection speed.","https://www.speedtest.net/"],
+ ["tools","💻","GitHub","Collaborate on software and explore public code.","https://github.com/"],
+ ["ai","🤖","ChatGPT","AI assistant for learning, writing, ideas and more.","https://chatgpt.com/"],
+ ["ai","✨","Gemini","Google's AI assistant and productivity tool.","https://gemini.google.com/"],
+ ["ai","🧠","Perplexity","AI-powered search and research.","https://www.perplexity.ai/"],
+ ["jobs","💼","LinkedIn Jobs","Search jobs and explore professional opportunities.","https://www.linkedin.com/jobs/"],
+ ["jobs","🔍","Indeed","Search jobs and employment opportunities.","https://www.indeed.com/"],
+ ["jobs","🌍","Jobberman","Africa-focused job and career platform.","https://www.jobberman.com/"],
+ ["community","💬","Discord","Communities and chat through servers and channels.","https://discord.com/"],
+ ["community","👥","Facebook","Connect with people, pages and communities.","https://www.facebook.com/"],
+ ["community","🗣️","Reddit","Find communities and discussions about many topics.","https://www.reddit.com/"],
+ ["media","▶️","YouTube","Watch videos, music and tutorials.","https://www.youtube.com/"],
+ ["media","📷","Unsplash","Free-to-use photography under its license terms.","https://unsplash.com/"],
+ ["media","🎞️","Pixabay","Free images, videos and other media.","https://pixabay.com/"],
+ ["shop","🛒","Amazon","Browse a large online marketplace.","https://www.amazon.com/"],
+ ["shop","🏷️","eBay","Online marketplace for products and auctions.","https://www.ebay.com/"]
+];
+var state={q:"",cat:"all"};
+var $res=document.getElementById("results"),$chips=document.getElementById("chips"),
+    $count=document.getElementById("count"),$q=document.getElementById("q");
+
+function host(u){return u.replace(/^https?:\/\/(www\.)?/,"").replace(/\/.*$/,"")}
+function el(t,c,txt){var e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e}
+
+function chips(){
+  $chips.innerHTML="";
+  [{id:"all",label:"All"}].concat(CATS).forEach(function(c){
+    var li=el("li"),b=el("button",null,c.label);
+    b.type="button";b.setAttribute("aria-pressed",state.cat===c.id);
+    b.onclick=function(){state.cat=c.id;chips();render()};
+    li.appendChild(b);$chips.appendChild(li);
+  });
+}
+
+function render(){
+  var q=state.q.trim().toLowerCase(),total=0;
+  $res.innerHTML="";
+  CATS.forEach(function(c){
+    if(state.cat!=="all"&&state.cat!==c.id)return;
+    var rows=SITES.filter(function(s){
+      return s[0]===c.id&&(!q||(s[2]+" "+s[3]+" "+c.label+" "+host(s[4])).toLowerCase().indexOf(q)>-1);
+    });
+    if(!rows.length)return;
+    total+=rows.length;
+    var g=el("section","group"),h=el("h2",null,c.label);
+    h.appendChild(el("small",null,rows.length+(rows.length===1?" site":" sites")));
+    g.appendChild(h);
+    var ul=el("ul","list");
+    rows.forEach(function(s){
+      var li=el("li"),a=el("a");
+      a.href=s[4];a.target="_blank";a.rel="noopener";
+      var t=el("span","tile",s[1]);t.style.setProperty("--h",c.h);t.setAttribute("aria-hidden","true");
+      var d=el("span");
+      d.appendChild(el("span","name",s[2]));
+      d.appendChild(el("span","desc",s[3]));
+      d.appendChild(el("span","host",host(s[4])));
+      a.appendChild(t);a.appendChild(d);li.appendChild(a);ul.appendChild(li);
+    });
+    g.appendChild(ul);$res.appendChild(g);
+  });
+  if(!total){
+    var p=el("p","empty");
+    p.appendChild(document.createTextNode("Nothing matches \u201C"+state.q+"\u201D. Try a shorter word, or "));
+    var a=el("a",null,"suggest the site");a.href="#submit";
+    p.appendChild(a);p.appendChild(document.createTextNode("."));
+    $res.appendChild(p);
+  }
+  $count.textContent=total+(total===1?" site":" sites")+(q?" match your search":"");
+}
+
+$q.addEventListener("input",function(){state.q=$q.value;render()});
+
+document.getElementById("theme").onclick=function(){
+  var r=document.documentElement,
+      dark=r.dataset.theme?r.dataset.theme==="dark":matchMedia("(prefers-color-scheme:dark)").matches;
+  r.dataset.theme=dark?"light":"dark";
+};
+
+chips();render();
+</script>
+</body>
+</html>
