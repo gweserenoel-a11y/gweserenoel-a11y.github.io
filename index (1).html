@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Gweserenoel: news, videos, free tools, learning, jobs and movies in one place.">
+<title>Gweserenoel</title>
+<style>
+:root{--bg:#0e1116;--card:#171b22;--card2:#1e232c;--text:#eef1f5;--mut:#98a2b3;--line:#2a313c;--acc:#25c7ff;--acc2:#7c5cff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.top{position:sticky;top:0;z-index:30;height:58px;display:flex;align-items:center;gap:10px;padding:0 12px;background:var(--card);border-bottom:1px solid var(--line)}
+.ib{width:42px;height:42px;border-radius:50%;border:0;background:var(--card2);display:grid;place-items:center;font-size:1.15rem;flex:none}
+.ib:hover{background:#29303b}
+.logo{font-weight:800;font-size:1.2rem;letter-spacing:-.3px}.logo b{color:var(--acc)}
+.sbox{flex:1;max-width:420px;margin:0 auto 0 10px;display:flex;align-items:center;background:var(--card2);border-radius:999px;padding:0 14px}
+.sbox input{flex:1;min-width:0;border:0;outline:0;background:none;color:var(--text);padding:10px 4px;font-size:.95rem}
+.layout{display:grid;grid-template-columns:260px minmax(0,1fr) 300px;gap:20px;max-width:1240px;margin:0 auto;padding:16px 12px}
+.side{position:sticky;top:74px;align-self:start;max-height:calc(100vh - 90px);overflow:auto}
+.nav a,.nav button{display:flex;align-items:center;gap:12px;width:100%;padding:10px 12px;border:0;background:none;border-radius:10px;text-align:left;font-weight:600}
+.nav a:hover,.nav button:hover,.nav .on{background:var(--card2)}
+.nav .on{color:var(--acc)}.nav i{font-style:normal;font-size:1.25rem;width:28px;text-align:center}
+.drawer{position:fixed;inset:0;z-index:40;visibility:hidden}.drawer.open{visibility:visible}
+.scrim{position:absolute;inset:0;background:#000a;opacity:0;transition:opacity .2s}.open .scrim{opacity:1}
+.panel{position:absolute;top:0;left:0;bottom:0;width:min(320px,86vw);background:var(--card);padding:12px;overflow:auto;transform:translateX(-100%);transition:transform .22s}.open .panel{transform:none}
+.panel h3{margin:14px 12px 4px;font-size:.85rem;color:var(--mut);font-weight:600}
+.chips{display:flex;gap:8px;margin-bottom:14px}.chip{border:1px solid var(--line);background:var(--card);padding:7px 16px;border-radius:999px;font-weight:600;font-size:.9rem}
+.chip.on{background:var(--acc);color:#04202b;border-color:var(--acc)}
+.post{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:16px;overflow:hidden}
+.ph{display:flex;gap:10px;align-items:center;padding:12px 14px}.av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--acc2);font-weight:800;flex:none}
+.ph strong{display:block;line-height:1.2}.ph small{color:var(--mut)}
+.pt{padding:0 14px 12px}.pt h2{font-size:1.15rem;margin:0 0 6px;line-height:1.3}.pt p{margin:0;color:#d3d9e2;max-width:68ch}
+.more{border:0;background:none;color:var(--acc);padding:6px 0;font-weight:600}
+.media{position:relative;aspect-ratio:16/9;background:#0a0c10;display:block;width:100%;border:0}
+.media img{width:100%;height:100%;object-fit:cover;display:block}
+.pl{position:absolute;inset:0;display:grid;place-items:center;border:0;background:#0003;width:100%}
+.pl span{width:68px;height:68px;border-radius:50%;background:#fffffff2;color:#111;display:grid;place-items:center;font-size:1.5rem;padding-left:4px}
+.acts{display:flex;border-top:1px solid var(--line);margin:0 14px;padding:4px 0}
+.acts button{flex:1;border:0;background:none;padding:9px;border-radius:8px;color:var(--mut);font-weight:600}
+.acts button:hover{background:var(--card2)}.acts .liked{color:var(--acc)}
+.cat{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.lk{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.lk:hover{border-color:#4a5a70}.lk i{font-style:normal;font-size:1.6rem}.lk h3{margin:6px 0 2px;font-size:1rem}.lk p{margin:0;color:var(--mut);font-size:.88rem}
+.vh{margin:0 0 12px;font-size:1.4rem}.vh+p{margin:-6px 0 14px;color:var(--mut)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}.card h3{margin:0 0 6px;font-size:1rem}
+.right .nav a{padding:8px 6px;font-weight:500}
+.empty{padding:30px;text-align:center;color:var(--mut);border:1px dashed var(--line);border-radius:12px}
+.foot{color:var(--mut);font-size:.8rem;margin-top:14px;padding:0 12px}.foot a{color:var(--acc)}
+.hid{display:none!important}
+@media(max-width:1020px){.layout{grid-template-columns:minmax(0,1fr)}.side{display:none}.sbox{margin-right:auto}}
+@media(max-width:520px){.logo{font-size:1.05rem}.layout{padding:12px 0}.post{border-radius:0;border-left:0;border-right:0}.layout>main>:not(.post){margin-left:12px;margin-right:12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+ <button class="ib" id="menuBtn" aria-label="Open menu" aria-expanded="false">☰</button>
+ <a class="logo" href="#home">Gwesere<b>noel</b></a>
+ <label class="sbox"><span aria-hidden="true">🔎</span><input id="q" type="search" placeholder="Search Gweserenoel" autocomplete="off" aria-label="Search"></label>
+</header>
+
+<div class="drawer" id="drawer" aria-hidden="true">
+ <div class="scrim" id="scrim"></div>
+ <nav class="panel nav" id="panelNav" aria-label="All categories"></nav>
+</div>
+
+<div class="layout">
+ <aside class="side nav" id="sideNav" aria-label="Categories"></aside>
+ <main id="main"></main>
+ <aside class="side right">
+  <div class="card"><h3>Popular websites</h3><div class="nav" id="pop"></div></div>
+  <p class="foot">Gweserenoel links to outside services, which keep their own terms. Movie availability varies by country.</p>
+  <p class="foot">Contact: <a href="mailto:gweserenoel@gmail.com">email</a> · <a href="https://wa.me/265882198066" target="_blank" rel="noopener">WhatsApp</a> · <a href="https://www.facebook.com/gwesere.noel" target="_blank" rel="noopener">Facebook</a></p>
+ </aside>
+</div>
+
+<script>
+/* ============ 1. EDIT YOUR FEED HERE ============
+ type "news"  -> title, text, img (picture link)
+ type "video" -> title, text, yt (YouTube video ID, e.g. the part after v=)
+ Newest first. Videos play on your site; the owner must allow embedding. */
+const POSTS=[
+ {type:"video",title:"Sintel: a free animated short",text:"An open-source film by the Blender Foundation. Tap play and watch right here, no redirect.",yt:"eRsGyueVLvQ",src:"Gweserenoel Videos",time:"Today"},
+ {type:"news",title:"5 free tools to design a poster in minutes",text:"You do not need expensive software. Canva handles layouts and social posts, Photopea edits photos like a desktop editor, and remove.bg cuts out backgrounds in seconds. Pixabay and Unsplash give you free pictures to start with. Open the Tools menu to find them all.",img:"https://picsum.photos/seed/design-tools/960/540",src:"Gweserenoel Tools",time:"Today"},
+ {type:"video",title:"Big Buck Bunny",text:"A classic open-licensed short film. Great for testing how videos play on your phone.",yt:"aqz-KE-bpKQ",src:"Gweserenoel Videos",time:"Yesterday"},
+ {type:"news",title:"How to start learning online for free",text:"MIT OpenCourseWare shares real course materials, edX offers courses from universities, and Google Scholar helps you find research papers. Pick one subject, study for 20 minutes a day, and keep notes. Find these in the Learning menu.",img:"https://picsum.photos/seed/learning/960/540",src:"Gweserenoel Learning",time:"2 days ago"},
+ {type:"video",title:"Tears of Steel",text:"Another open movie from the Blender Foundation, free to watch.",yt:"R6MlUcmOul8",src:"Gweserenoel Videos",time:"3 days ago"},
+ {type:"news",title:"Job hunting: where to look first",text:"LinkedIn Jobs and Indeed list openings worldwide, and Jobberman focuses on African markets. Update your CV, set job alerts, and apply early. See the Jobs menu for links.",img:"https://picsum.photos/seed/jobs-work/960/540",src:"Gweserenoel Jobs",time:"4 days ago"}
+];
+/* ============ 2. EDIT YOUR DIRECTORY HERE ============ [icon, name, description, link] */
+const CATS={
+ tools:{i:"🧰",n:"Free Tools",d:"Useful online services with free access or free plans.",l:[["🖼️","Photopea","Image editing in your browser.","https://www.photopea.com/"],["✨","Canva","Graphics, presentations and social posts.","https://www.canva.com/"],["✂️","remove.bg","Remove image backgrounds.","https://www.remove.bg/"],["☁️","Google Drive","Store and share files.","https://drive.google.com/"],["📤","WeTransfer","Send large files.","https://wetransfer.com/"]]},
+ ai:{i:"🤖",n:"AI",d:"AI assistants and research tools.",l:[["💬","ChatGPT","Writing, ideas and questions.","https://chatgpt.com/"],["✦","Gemini","Google's AI assistant.","https://gemini.google.com/"],["🔬","Perplexity","AI-powered search and research.","https://www.perplexity.ai/"]]},
+ learning:{i:"🎓",n:"Learning",d:"Study and research resources.",l:[["🎓","edX","Courses from universities.","https://www.edx.org/"],["🏛️","MIT OpenCourseWare","Free MIT course materials.","https://ocw.mit.edu/"],["📚","Google Scholar","Scholarly papers.","https://scholar.google.com/"]]},
+ jobs:{i:"💼",n:"Jobs",d:"Opportunities and career resources.",l:[["💼","LinkedIn Jobs","Professional jobs.","https://www.linkedin.com/jobs/"],["🔎","Indeed","Search job listings.","https://www.indeed.com/"],["🌍","Jobberman","Jobs across Africa.","https://www.jobberman.com/"]]},
+ design:{i:"🎨",n:"Design & Media",d:"Creative resources and media libraries.",l:[["📸","Unsplash","Free photography.","https://unsplash.com/"],["🎞️","Pexels","Free photos and videos.","https://www.pexels.com/"],["📷","Pixabay","Free images, videos and music.","https://pixabay.com/"],["🧩","Freepik","Graphics and design resources.","https://www.freepik.com/"]]},
+ websites:{i:"🌐",n:"Websites",d:"Popular places on the web.",l:[["🔎","Google","Search the web.","https://www.google.com/"],["▶️","YouTube","Videos, tutorials and music.","https://www.youtube.com/"],["📘","Facebook","Pages, groups and people.","https://www.facebook.com/"],["🎵","YouTube Music","Music and playlists.","https://music.youtube.com/"]]},
+ movies:{i:"🍿",n:"Free Movies",d:"Legal free-to-watch sources. Availability varies by country.",l:[["🎞️","Internet Archive Films","Public-domain and shared films.","https://archive.org/details/feature_films"],["🍿","Tubi","Free with ads where available.","https://tubitv.com/"],["📺","Pluto TV","Free streaming and live channels.","https://pluto.tv/"],["🎬","Vimeo","Creative videos.","https://vimeo.com/"]]}
+};
+/* ============ 3. APP CODE ============ */
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+/* ============ AUTO VIDEOS (YouTube) ============
+ key: your YouTube Data API key (see README). channels: channel IDs that start with UC.
+ topics: search words, e.g. ["web design tutorials"]. Leave key empty to show only the samples above. */
+const YT={key:"",channels:[],topics:[],cacheHours:3,perChannel:5};
+let FEED=POSTS.slice();
+const ago=t=>{const m=(Date.now()-t)/6e4;return m<60?Math.max(1,m|0)+" min ago":m<1440?(m/60|0)+" h ago":m<43200?(m/1440|0)+" days ago":new Date(t).toLocaleDateString()};
+async function loadYT(){
+ if(!YT.key||!(YT.channels.length||YT.topics.length))return;
+ let vids;const c=JSON.parse(localStorage.getItem("gn-yt")||"null");
+ if(c&&Date.now()-c.at<YT.cacheHours*36e5&&c.sig===YT.channels+"|"+YT.topics)vids=c.v;
+ else{
+  const api=(path,q)=>fetch("https://www.googleapis.com/youtube/v3/"+path+"?"+new URLSearchParams({...q,key:YT.key})).then(r=>r.ok?r.json():Promise.reject(r.status));
+  const jobs=[...YT.channels.map(id=>api("playlistItems",{part:"snippet",maxResults:YT.perChannel,playlistId:"UU"+id.slice(2)}).then(d=>d.items.map(i=>({id:i.snippet.resourceId.videoId,s:i.snippet})))),
+   ...YT.topics.map(t=>api("search",{part:"snippet",type:"video",order:"date",videoEmbeddable:"true",maxResults:5,q:t}).then(d=>d.items.map(i=>({id:i.id.videoId,s:i.snippet}))))];
+  const res=(await Promise.allSettled(jobs)).flatMap(r=>r.status==="fulfilled"?r.value:[]);
+  const seen={};vids=res.filter(v=>v.s.title!=="Private video"&&!seen[v.id]&&(seen[v.id]=1)).map(v=>({type:"video",title:v.s.title,text:(v.s.description||"").slice(0,300)||"Watch this video.",yt:v.id,src:v.s.videoOwnerChannelTitle||v.s.channelTitle,ts:Date.parse(v.s.publishedAt)})).sort((a,b)=>b.ts-a.ts);
+  if(vids.length)localStorage.setItem("gn-yt",JSON.stringify({at:Date.now(),sig:YT.channels+"|"+YT.topics,v:vids}));
+ }
+ if(!vids||!vids.length)return;
+ vids=vids.map(v=>({...v,time:ago(v.ts)}));const news=POSTS.filter(p=>p.type==="news"),out=[];
+ for(let i=0;i<Math.max(vids.length,news.length);i++){if(vids[i])out.push(vids[i]);if(news[i])out.push(news[i])}
+ FEED=out;render();
+}
+const MAIN=[["home","🏠","Home"],["news","📰","News"],["videos","🎬","Videos"]];
+let filter="all",likes=JSON.parse(localStorage.getItem("gn-likes")||"{}");
+function navHTML(cur){
+ const row=(id,i,n)=>`<a href="#${id}" class="${id===cur?"on":""}"><i>${i}</i>${n}</a>`;
+ return MAIN.map(m=>row(...m)).join("")+"<h3>Tools &amp; websites</h3>"+Object.entries(CATS).map(([k,c])=>row(k,c.i,c.n)).join("")+'<h3>More</h3><a href="https://wa.me/265882198066" target="_blank" rel="noopener"><i>💬</i>Contact us</a>';
+}
+function post(p,idx){
+ const id=p.yt?"v"+p.yt:"n"+p.title,long=p.text.length>150,liked=likes[id];
+ const media=p.type==="video"
+  ?`<div class="media" data-yt="${esc(p.yt)}"><img loading="lazy" src="https://img.youtube.com/vi/${esc(p.yt)}/hqdefault.jpg" alt=""><button class="pl" aria-label="Play ${esc(p.title)}"><span>▶</span></button></div>`
+  :`<div class="media"><img loading="lazy" src="${esc(p.img)}" alt="${esc(p.title)}" onerror="this.remove()"></div>`;
+ return `<article class="post" data-id="${id}"><div class="ph"><div class="av">${esc(p.src[0])}</div><div><strong>${esc(p.src)}</strong><small>${esc(p.time)} · ${p.type==="video"?"Video":"News"}</small></div></div>
+ <div class="pt"><h2>${esc(p.title)}</h2><p class="${long?"clip":""}">${long?esc(p.text.slice(0,150))+"…":esc(p.text)}</p>${long?`<button class="more" data-full="${esc(p.text)}">See more</button>`:""}</div>${media}
+ <div class="acts"><button class="like ${liked?"liked":""}">${liked?"👍 Liked":"👍 Like"}</button><button class="share" data-t="${esc(p.title)}">↗ Share</button></div></article>`;
+}
+function render(){
+ const h=(location.hash||"#home").slice(1),q=$("#q").value.trim().toLowerCase(),m=$("#main");
+ $("#sideNav").innerHTML=$("#panelNav").innerHTML=navHTML(h);
+ if(CATS[h]&&!q){const c=CATS[h];m.innerHTML=`<h1 class="vh">${c.i} ${c.n}</h1><p>${c.d}</p><div class="cat">${c.l.map(l=>`<a class="lk" href="${l[3]}" target="_blank" rel="noopener"><i>${l[0]}</i><h3>${l[1]}</h3><p>${l[2]}</p></a>`).join("")}</div>`;return}
+ const f=h==="news"?"news":h==="videos"?"video":filter;
+ let list=FEED.map((p,i)=>[p,i]).filter(([p])=>f==="all"||p.type===f);
+ const chips=h==="home"?`<div class="chips">${[["all","All"],["news","News"],["video","Videos"]].map(c=>`<button class="chip ${filter===c[0]?"on":""}" data-f="${c[0]}">${c[1]}</button>`).join("")}</div>`:`<h1 class="vh">${h==="news"?"📰 News":"🎬 Videos"}</h1>`;
+ let out=list.filter(([p])=>!q||(p.title+p.text+p.src).toLowerCase().includes(q)).map(([p,i])=>post(p,i)).join("");
+ let links="";
+ if(q)links=Object.values(CATS).flatMap(c=>c.l).filter(l=>(l[1]+l[2]).toLowerCase().includes(q)).map(l=>`<a class="lk" href="${l[3]}" target="_blank" rel="noopener"><i>${l[0]}</i><h3>${l[1]}</h3><p>${l[2]}</p></a>`).join("");
+ m.innerHTML=chips+(q&&links?`<div class="cat" style="margin-bottom:16px">${links}</div>`:"")+(out||(links?"":`<div class="empty">Nothing found. Try another word.</div>`))+(out||!q?"":"");
+}
+function menu(o){$("#drawer").classList.toggle("open",o);$("#drawer").setAttribute("aria-hidden",!o);$("#menuBtn").setAttribute("aria-expanded",o);document.body.style.overflow=o?"hidden":""}
+$("#menuBtn").onclick=()=>menu(true);$("#scrim").onclick=()=>menu(false);
+document.addEventListener("keydown",e=>e.key==="Escape"&&menu(false));
+$("#panelNav").addEventListener("click",e=>e.target.closest("a")&&menu(false));
+$("#q").addEventListener("input",()=>{if(!location.hash||!["#home","#news","#videos"].includes(location.hash))location.hash="#home";render()});
+addEventListener("hashchange",()=>{render();scrollTo(0,0)});
+$("#main").addEventListener("click",e=>{
+ const t=e.target,post=t.closest(".post");
+ if(t.dataset.f){filter=t.dataset.f;render();return}
+ const pl=t.closest(".pl");
+ if(pl){const box=pl.parentElement;box.innerHTML=`<iframe class="media" src="https://www.youtube-nocookie.com/embed/${box.dataset.yt}?autoplay=1&rel=0" title="Video player" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;return}
+ if(t.classList.contains("more")){const p=t.previousElementSibling;if(t.dataset.open){p.textContent=t.dataset.full.slice(0,150)+"…";t.textContent="See more";delete t.dataset.open}else{p.textContent=t.dataset.full;t.textContent="See less";t.dataset.open=1}return}
+ if(t.classList.contains("like")){const id=post.dataset.id;likes[id]=!likes[id];localStorage.setItem("gn-likes",JSON.stringify(likes));t.classList.toggle("liked",likes[id]);t.textContent=likes[id]?"👍 Liked":"👍 Like";return}
+ if(t.classList.contains("share")){const d={title:t.dataset.t,url:location.href.split("#")[0]};navigator.share?navigator.share(d).catch(()=>{}):navigator.clipboard&&navigator.clipboard.writeText(d.url).then(()=>{t.textContent="✓ Link copied";setTimeout(()=>t.textContent="↗ Share",1800)})}
+});
+$("#pop").innerHTML=CATS.websites.l.map(l=>`<a href="${l[3]}" target="_blank" rel="noopener"><i style="font-style:normal">${l[0]}</i>&nbsp; ${l[1]}</a>`).join("");
+render();loadYT();
+</script>
+</body>
+</html>
